@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eric Chuan — Say Hello</title>
+  <meta name="description" content="Get in touch with Eric Chuan, Creative Director.">
+  <link rel="shortcut icon" href="assets/favicon/Eric-Chuan-48epx.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon/Eric-Chuan-720epx.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ===== BLACK BAR: hugs the top edge, travels in, then settles ===== */
+    #container {
+      position: fixed;
+      top: 0;
+      left: 100vw;
+      width: 100vw;
+      animation: travel 3.5s cubic-bezier(0.2, 0, 0.1, 1) forwards;
+      z-index: 10001;
+    }
+
+    #bar {
+      width: 100%;
+      height: 35px;
+      background: #000;
+      clip-path: inset(0 10px 0 0);
+    }
+
+    /* bar runs right -> left, stops at the envelope's width (186px) */
+    @keyframes travel {
+      0%   { left: 100vw; width: 100vw; }
+      40%  { left: 80px;  width: 100vw; }
+      100% { left: 80px;  width: 196px; }   /* 186px envelope + 10px clip */
+    }
+
+    /* ===== ENVELOPE: hangs under the bar, left edge aligned with it ===== */
+    .mail-block {
+      position: relative;
+      margin: 0 0 0 0;            /* sits inside the grid column */
+      width: 186px;
+      opacity: 0;
+      animation: appear .01s linear 2s forwards;
+    }
+
+    @keyframes appear {
+      to { opacity: 1; }
+    }
+
+    .mail-block img {
+      display: block;
+      width: 186px;
+      height: auto;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== THE GREETINGS: black type, left aligned to the envelope ===== */
+    .greetings {
+      margin: 33px 0 0 0;
+      min-height: 140px;      /* two lines of hello + 40px */
+      display: grid;
+      align-items: start;
+      grid-template-rows: auto;
+      overflow: hidden;
+      list-style: none;
+      opacity: 0;
+      animation: fadeUp 1s ease 3s forwards;
+    }
+
+    .greetings li {
+      font-size: 46.5px;
+      grid-row: 1;
+      align-self: start;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: pre-line;
+      letter-spacing: -0.03em;
+      color: rgba(0,0,0,0.7);
+      text-align: left;
+      display: none;
+    }
+
+    .greetings li.on { display: block; animation: wordIn .7s ease; }
+
+    /* Japanese and Korean run optically larger — pull them back 4pt */
+    /* all hellos share one size so they line up with the envelope;
+       longer lines just run wider — they are not shrunk to fit */
+
+    @keyframes wordIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== TWO COLUMNS: blurb | form, top-aligned with the hello baseline ===== */
+    .columns {
+      display: grid;
+      grid-template-columns: 400px .9fr 1.1fr;
+      column-gap: 8px;
+      row-gap: 32px;
+      margin: 48px 95px 120px 80px;
+      align-items: start;
+      opacity: 1;
+    }
+
+    @media (min-width: 641px) {
+      /* columns start level with the hello block, no arbitrary padding */
+      .columns > .blurb { padding-top: 0; margin-top: 242px; }
+      .columns > .contact-form { padding-top: 0; margin-top: 229px; }
+      .col-1 { align-self: start; }
+      .mail-block { margin-bottom: 0; }
+      .greetings { margin-top: 0; }
+    }
+
+    /* LEFT: blurb */
+    .columns > .blurb {
+      opacity: 0;
+      animation: fadeUp 1s ease 4s forwards;
+    }
+
+    .columns > .contact-form {
+      opacity: 0;
+      animation: fadeUp 1s ease 5s forwards;
+    }
+
+    .blurb {
+      font-size: 14px;
+      line-height: 1.4;
+      color: rgba(0,0,0,0.85);
+      max-width: 420px;
+    }
+
+    .blurb p { margin: 0 0 10px 0; }
+
+    .blurb .alt { margin-top: 10px; }
+    .blurb .alt2 { margin-top: 2px; }
+
+    .blurb .mail-direct {
+      display: inline;
+      font-size: 14px;
+      font-style: italic;
+      border-bottom: 1px solid rgba(0,0,0,0.7);
+      font-weight: 400;
+      color: rgba(0,0,0,0.7);
+      text-decoration: none;
+      border-bottom: 1px solid #000;
+      padding-bottom: 1px;
+    }
+
+    /* RIGHT: form */
+    .contact-form { display: flex; flex-direction: column; gap: 18px; }
+
+    .field { display: flex; flex-direction: column; gap: 2px; }
+
+    /* tracked-out small caps labels */
+    .field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.7);
+    }
+
+    .field label .req-note {
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-weight: 300;
+      color: #8a8a8a;
+    }
+
+    .field label .req { letter-spacing: 0.22em; }
+
+    /* light gray box, dark gray hairline */
+    .field input,
+    .field textarea {
+      color: #436175;
+      width: 100%;
+      background: #f2f2f2;
+      border: 1px solid #b8b8b8;
+      border-radius: 0;
+      padding: 10.5px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #000;
+      background: #ededed;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 132px;
+      line-height: 1.5;
+    }
+
+    /* required note under the message box */
+    .req-note {
+      margin-top: -6px;
+      font-size: 11px;
+      font-style: italic;
+      color: #7a7a7a;
+      text-align: left;
+    }
+
+    /* black SEND box, same height as the gray boxes */
+    .send-btn {
+      width: 50%;
+      margin-left: auto;
+      display: block;
+      height: 42px;
+      background: #000;
+      color: #fff;
+      border: 1px solid #000;
+      border-radius: 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .send-btn:hover { background: #fff; color: #000; }
+
+
+
+    /* ===== THANK YOU OVERLAY ===== */
+    .thanks-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20000;
+    }
+    .thanks-overlay.on { display: flex; }
+
+    .thanks-box {
+      position: relative;
+      width: 320px;
+      max-width: calc(100vw - 48px);
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #e6e6e6;
+      opacity: 1;
+      border: 1px solid #b8b8b8;
+      padding: 26px 24px 22px 24px;
+      text-align: center;
+      animation: wordIn .4s ease;
+    }
+
+    .thanks-box .thanks-lang {
+      transform: translateY(-20px);
+      font-size: 40.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: rgba(0,0,0,0.7);
+      line-height: 1.2;
+    }
+
+    .thanks-box .thanks-sub {
+      transform: translateY(-20px);
+      margin-top: 11px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(0,0,0,0.7);
+    }
+
+    /* close: two hairlines, drawn not typed */
+    .thanks-close {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    .thanks-close::before,
+    .thanks-close::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: rgba(0,0,0,0.45);
+    }
+    .thanks-close::before { transform: rotate(45deg); }
+    .thanks-close::after  { transform: rotate(-45deg); }
+    .thanks-close:hover::before,
+    .thanks-close:hover::after { background: #000; }
+
+
+    /* ===== COPYRIGHT ===== */
+    .copyright {
+      position: fixed;
+      bottom: 15px;
+      right: 20px;
+      font-size: 9px;
+      color: #777878;
+      letter-spacing: 0.06em;
+      z-index: 10006;
+      line-height: 1.2;
+    }
+
+    /* ===== NAV: same tiles, email tile points back to the folio ===== */
+    .cmyk-nav {
+      position: fixed;
+      z-index: 10001;
+      opacity: 0;
+      animation: navIn 1.2s ease 8s forwards;
+    }
+
+    @keyframes navIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .cmyk-nav.desktop {
+      width: 85px; height: 100px; top: 0; right: 0;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+    }
+    .cmyk-nav.desktop .nav-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      width: 100%; height: 100%;
+    }
+    .cmyk-nav.desktop .nav-item {
+      width: 42.5px; height: 50px;
+      transition: transform .5s cubic-bezier(.4,0,.2,1), opacity .5s cubic-bezier(.4,0,.2,1);
+    }
+    .cmyk-nav.desktop:hover .nav-item:not(:hover) { transform: scale(.9); opacity: .5; }
+    .cmyk-nav.desktop .nav-item:hover { transform: scale(1); opacity: 1; z-index: 2; }
+
+    .nav-item.folio    { background-image: url('assets/nav/folio.png'); }
+    .nav-item.bio      { background-image: url('assets/nav/bio.png'); }
+    .nav-item.linkedin { background-image: url('assets/nav/linkedin.png'); }
+    .nav-item.email    { background-image: url('assets/nav/email.png'); }
+    .nav-item { background-size: cover; background-position: center; display: block; }
+
+    @media (max-width: 640px) {
+      .cmyk-nav.desktop { display: none; }
+      .mail-block, .greetings { margin-left: 0; }
+      .greetings { margin-top: 14px; min-height: 80px; }
+      .greetings li { font-size: 34px; }
+      .col-1 { width: 100%; }
+      .columns {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        justify-items: stretch;
+        margin: 22px 39px 60px 24px;
+      }
+      .blurb { max-width: 100%; }
+      .contact-form { width: 100%; }
+      .columns > .contact-form { margin-top: 0; }
+      .field input,
+      .field textarea { width: 100%; box-sizing: border-box; }
+      .send-btn { width: 33.333%; }
+      @keyframes travel {
+        0%   { left: 100vw; width: 100vw; }
+        40%  { left: 24px;  width: 100vw; }
+        100% { left: 24px;  width: 196px; }
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="container"><div id="bar"></div></div>
+
+<div class="columns">
+
+  <div class="col-1">
+    <div class="mail-block">
+      <img src="assets/mail.gif" alt="Email Eric Chuan">
+    </div>
+
+    <ul class="greetings">
+  <li>Say Hello</li>
+  <li lang="zh">多多指教</li>
+  <li lang="he">צור קשר</li>
+  <li>Contáctanos</li>
+  <li lang="ja">お問い合わせ</li>
+  <li lang="pl">Kontakt</li>
+  <li lang="ko">연락 주세요</li>
+  <li>ติดต่อเรา</li>
+      <li>Contactez-nous</li>
+    </ul>
+  </div>
+
+  <div class="blurb">
+    <p>Design is universal. Anything is possible.</p>
+    <p>It starts with the aesthetic, but the structure<br>and the ideas are what hold it up.<br>A designer is more than what the title says.</p>
+    <p>If you have a problem, the answer is just<br>a form away — or email directly at<br><a class="mail-direct" href="mailto:1747242eric@gmail.com">1747242eric@gmail.com</a></p>
+  </div>
+
+  <form class="contact-form" action="#" method="post">
+    <div class="field">
+      <label for="f-name"><span>Name</span><span class="req-note">&nbsp;&nbsp;&nbsp;required</span></label>
+      <input type="text" id="f-name" name="name" required>
+    </div>
+
+    <div class="field">
+      <label for="f-email"><span>Email</span><span class="req-note">&nbsp;&nbsp;&nbsp;required</span></label>
+      <input type="email" id="f-email" name="email" required>
+    </div>
+
+    <div class="field">
+      <label for="f-phone">Phone</label>
+      <input type="tel" id="f-phone" name="phone">
+    </div>
+
+    <div class="field">
+      <label for="f-message">Message</label>
+      <textarea id="f-message" name="message" maxlength="500"></textarea>
+    </div>
+
+    <button type="submit" class="send-btn">Send</button>
+  </form>
+
+</div>
+
+<div class="cmyk-nav desktop">
+  <nav class="nav-grid">
+    <a href="index.html" class="nav-item folio" title="Folio"></a>
+    <a href="Eric-Chuan-Bio.html" class="nav-item bio" title="Bio/CV"></a>
+    <a href="https://linkedin.com/in/ericchuan" target="_blank" rel="noopener" class="nav-item linkedin" title="LinkedIn"></a>
+    <a href="Eric-Chuan-Email.html" class="nav-item email" title="Email"></a>
+  </nav>
+</div>
+
+
+<script>
+(function () {
+  var items = document.querySelectorAll('.greetings li');
+  if (!items.length) return;
+  var i = 0, loops = 0, timer;
+
+  items[0].classList.add('on');
+
+  // wait until the block has faded in, then start cycling
+  setTimeout(function () {
+    timer = setInterval(function () {
+      items[i].classList.remove('on');
+      i++;
+      if (i >= items.length) { loops++; i = 0; }
+      items[i].classList.add('on');
+      if (loops >= 2) {
+        clearInterval(timer);
+        items.forEach(function (el) { el.classList.remove('on'); });
+        items[0].classList.add('on');
+      }
+    }, 2200);
+  }, 3000);
+})();
+</script>
+
+
+<div class="thanks-overlay" id="thanksOverlay">
+  <div class="thanks-box">
+    <div class="thanks-lang" id="thanksLang">Thank you</div>
+    <div class="thanks-sub">Your message is on its way.<br>Will reply asap. Thanks again!</div>
+    <button type="button" class="thanks-close" id="thanksClose" aria-label="Close"></button>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  var form = document.querySelector('.contact-form');
+  var overlay = document.getElementById('thanksOverlay');
+  var closeBtn = document.getElementById('thanksClose');
+  var langEl = document.getElementById('thanksLang');
+  if (!form || !overlay) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var words = [
+      'Thank you', '谢谢', 'תודה', 'Gracias',
+      'ありがとう', 'Dziękuję', '감사합니다', 'ขอบคุณ', 'Merci'
+    ];
+    // quick run through all, twice, then land on Thank you
+    var n = 0, passes = 0;
+    langEl.textContent = words[0];
+    var cyc = setInterval(function () {
+      n++;
+      if (n >= words.length) { n = 0; passes++; }
+      langEl.textContent = words[n];
+      if (passes >= 1) {
+        clearInterval(cyc);
+        langEl.textContent = words[0];
+      }
+    }, 500);
+    overlay.classList.add('on');
+  });
+
+  closeBtn.addEventListener('click', function () {
+    overlay.classList.remove('on');
+  });
+
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) overlay.classList.remove('on');
+  });
+
+  // Escape also closes it
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('on')) {
+      overlay.classList.remove('on');
+    }
+  });
+})();
+</script>
+<div class="copyright">© 2027 Eric Chuan. All rights reserved.</div>
+</body>
+</html>
