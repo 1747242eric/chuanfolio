@@ -32,7 +32,7 @@
             height: 100%;
             object-fit: cover;
             z-index: -1;
-            opacity: 0.5; /* 30% opacity */
+            opacity: 0.17; /* 30% opacity */
             pointer-events: none;
         }
         
@@ -762,7 +762,7 @@
             <a href="index.html" class="nav-item folio" title="Folio"></a>
             <a href="Eric-Chuan-Bio.html" class="nav-item bio" title="Bio/CV"></a>
             <a href="https://linkedin.com/in/ericchuan" target="_blank" class="nav-item linkedin" title="LinkedIn"></a>
-            <a href="mailto:1747242eric@gmail.com" class="nav-item email" title="Email"></a>
+            <a href="Eric-Chuan-Email.html" class="nav-item email" title="Email"></a>
         </nav>
     </div>
         <!-- QR Code -->
@@ -773,7 +773,7 @@
             <a href="index.html" class="nav-item folio" title="Folio"></a>
             <a href="Eric-Chuan-Bio.html" class="nav-item bio" title="Bio/CV"></a>
             <a href="https://linkedin.com/in/ericchuan" target="_blank" class="nav-item linkedin" title="LinkedIn"></a>
-            <a href="mailto:1747242eric@gmail.com" class="nav-item email" title="Email"></a>
+            <a href="Eric-Chuan-Email.html" class="nav-item email" title="Email"></a>
         </nav>
     </div>
     
@@ -1074,5 +1074,27 @@ setTimeout(() => {
     }
 }, 13000);
 </script>
+
+<script>
+/* return to folio: 90 sec on the last screen, then go home */
+(function () {
+  var HOME = 'index.html';
+  var here = location.pathname.replace(/.*\//, '');
+  if (here === '' || here === 'index.html') return;
+  var timer = null;
+  function atBottom() {
+    return (window.innerHeight + window.pageYOffset) >= (document.body.scrollHeight - 4);
+  }
+  window.addEventListener('scroll', function () {
+    if (atBottom()) {
+      if (!timer) timer = setTimeout(function () { location.href = HOME; }, 90000);
+    } else if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
