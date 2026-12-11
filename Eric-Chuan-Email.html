@@ -417,8 +417,8 @@
   </div>
 
   <div class="blurb">
-    <p>Design is universal. Anything is possible.</p>
-    <p>It starts with the aesthetic, but the structure<br>and the ideas are what hold it up.<br>A designer is more than what the title says.</p>
+    <p>Design is a set of solutions to every existence<br>of things. There is always an answer.</p>
+    <p>It starts with the logic structure. It is the aesthetic<br>of the fundamental ideas that holds it up.<br>A designer is more than what the title says.</p>
     <p>If you have a problem, the answer is just<br>a form away — or email directly at<br><a class="mail-direct" href="mailto:1747242eric@gmail.com">1747242eric@gmail.com</a></p>
   </div>
 
@@ -539,5 +539,27 @@
 })();
 </script>
 <div class="copyright">© 2027 Eric Chuan. All rights reserved.</div>
+
+<script>
+/* return to folio: 90 sec on the last screen, then go home */
+(function () {
+  var HOME = 'index.html';
+  var here = location.pathname.replace(/.*\//, '');
+  if (here === '' || here === 'index.html') return;
+  var timer = null;
+  function atBottom() {
+    return (window.innerHeight + window.pageYOffset) >= (document.body.scrollHeight - 4);
+  }
+  window.addEventListener('scroll', function () {
+    if (atBottom()) {
+      if (!timer) timer = setTimeout(function () { location.href = HOME; }, 90000);
+    } else if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
