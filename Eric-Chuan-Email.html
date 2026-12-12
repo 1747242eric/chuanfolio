@@ -46,12 +46,15 @@
       position: relative;
       margin: 0 0 0 0;            /* sits inside the grid column */
       width: 186px;
-      opacity: 0;
-      animation: appear .01s linear 2s forwards;
+      /* no fade, but it waits a second before appearing.
+         visibility (not opacity) so the GIF is never inside an
+         animating opacity layer — that froze it on frame 0 on phones */
+      visibility: hidden;
+      animation: showAfter 0s linear 1s forwards;
     }
 
-    @keyframes appear {
-      to { opacity: 1; }
+    @keyframes showAfter {
+      to { visibility: visible; }
     }
 
     .mail-block img {
