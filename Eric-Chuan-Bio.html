@@ -785,9 +785,11 @@
 <div class="sticky-email-form" id="stickyForm">
     <div class="email-form-box" id="emailFormBox">
         <div class="top-text">No spam, we hate it more than you do</div>
-        <form id="emailForm">
+        <form id="emailForm" action="https://api.staticforms.dev/submit" method="POST">
+            <input type="hidden" name="apiKey" value="sf_ad78705e29995cb0c9906afb" />
+            <input type="hidden" name="subject" value="Eric Chuan CV request" />
             <div class="input-row">
-                <input type="email" id="emailInput" placeholder="Your email address" required>
+                <input type="email" id="emailInput" name="email" placeholder="Your email address" required>
                 <button type="submit" id="submitButton">
                     <img src="assets/drop/Eric-Chuan-Send.png" alt="Send" id="submitImage">
                 </button>
@@ -960,6 +962,15 @@ Today, after two decades spanning finance, tech, and fashion, my practice still 
                     alert('Please enter a valid email address');
                     return;
                 }
+
+                // send to Static Forms without reloading the page
+                fetch(emailForm.action, {
+                    method: 'POST',
+                    body: new FormData(emailForm),
+                    mode: 'no-cors'
+                }).catch(function (err) {
+                    console.log('Submit error:', err);
+                });
                 
                 // Change button to sent state
                 submitImage.src = sentButtonImage;

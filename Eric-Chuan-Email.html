@@ -46,15 +46,10 @@
       position: relative;
       margin: 0 0 0 0;            /* sits inside the grid column */
       width: 186px;
-      /* no fade, but it waits a second before appearing.
-         visibility (not opacity) so the GIF is never inside an
-         animating opacity layer — that froze it on frame 0 on phones */
-      visibility: hidden;
-      animation: showAfter 0s linear 1s forwards;
     }
 
-    @keyframes showAfter {
-      to { visibility: visible; }
+    @keyframes appear {
+      to { opacity: 1; }
     }
 
     .mail-block img {
@@ -72,8 +67,8 @@
 
     /* ===== THE GREETINGS: black type, left aligned to the envelope ===== */
     .greetings {
-      margin: 33px 0 0 0;
-      min-height: 140px;      /* two lines of hello + 40px */
+      margin: 41px 0 0 0;
+      min-height: 100px;      /* tight around the hello, no dead space */
       display: grid;
       align-items: start;
       grid-template-rows: auto;
@@ -98,20 +93,25 @@
 
     .greetings li.on { display: block; animation: wordIn .7s ease; }
 
-    /* Japanese and Korean run optically larger — pull them back 4pt */
-    /* all hellos share one size so they line up with the envelope;
-       longer lines just run wider — they are not shrunk to fit */
+    /* Long greetings (CJK, Hebrew, Thai) run optically large — pull them back */
+    .greetings li[lang] { font-size: 34px; }        /* translated hellos */
+    .greetings li:nth-child(4),
+    .greetings li:nth-child(8) { font-size: 34px; } /* Contáctanos, ติดต่อเรา */
 
     @keyframes wordIn {
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===== TWO COLUMNS: blurb | form, top-aligned with the hello baseline ===== */
+    /* ===== COLUMNS: responsive grid =====
+       desktop  : 3 columns, first two fixed-ish, form flexible
+       <=1100px : form drops under both columns
+       <=768px  : single column, everything stacks
+    */
     .columns {
       display: grid;
-      grid-template-columns: 400px .9fr 1.1fr;
-      column-gap: 8px;
+      grid-template-columns: 270px .9fr 1.1fr;
+      column-gap: 48px;
       row-gap: 32px;
       margin: 48px 95px 120px 80px;
       align-items: start;
@@ -119,7 +119,6 @@
     }
 
     @media (min-width: 641px) {
-      /* columns start level with the hello block, no arbitrary padding */
       .columns > .blurb { padding-top: 0; margin-top: 242px; }
       .columns > .contact-form { padding-top: 0; margin-top: 229px; }
       .col-1 { align-self: start; }
@@ -336,57 +335,204 @@
     }
 
     /* ===== NAV: same tiles, email tile points back to the folio ===== */
-    .cmyk-nav {
-      position: fixed;
-      z-index: 10001;
-      opacity: 0;
-      animation: navIn 1.2s ease 8s forwards;
-    }
+        .cmyk-nav { 
+            position: fixed; 
+            z-index: 10005;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .cmyk-nav.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .cmyk-nav.desktop {
+            width: 85px;
+            height: 100px;
+            top: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+        }
+        
+        .cmyk-nav.desktop .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .cmyk-nav.desktop .nav-item {
+            width: 42.5px;
+            height: 50px;
+            transition: transform 0.8s cubic-bezier(0.2, 0, 0.1, 1), 
+                        opacity 0.8s cubic-bezier(0.2, 0, 0.1, 1);
+        }
+        
+        /* NAV HOVER ANIMATION */
+        .cmyk-nav.desktop:hover .nav-item:not(:hover) {
+            transform: scale(0.9);
+            opacity: 0.5;
+            transition: transform 0.8s cubic-bezier(0.2, 0, 0.1, 1), 
+                        opacity 0.8s cubic-bezier(0.2, 0, 0.1, 1);
+        }
 
-    @keyframes navIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    .cmyk-nav.desktop {
-      width: 85px; height: 100px; top: 0; right: 0;
-      background: #fff;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
-    }
-    .cmyk-nav.desktop .nav-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-      width: 100%; height: 100%;
-    }
-    .cmyk-nav.desktop .nav-item {
-      width: 42.5px; height: 50px;
-      transition: transform .5s cubic-bezier(.4,0,.2,1), opacity .5s cubic-bezier(.4,0,.2,1);
-    }
-    .cmyk-nav.desktop:hover .nav-item:not(:hover) { transform: scale(.9); opacity: .5; }
-    .cmyk-nav.desktop .nav-item:hover { transform: scale(1); opacity: 1; z-index: 2; }
+        .cmyk-nav.desktop .nav-item:hover {
+            transform: scale(1);
+            opacity: 1;
+            z-index: 2;
+            transition: transform 0.5s cubic-bezier(0.2, 0, 0.1, 1), 
+                        opacity 0.5s cubic-bezier(0.2, 0, 0.1, 1);
+        }
+
+        /* Transform origins */
+        .cmyk-nav.desktop .nav-item:nth-child(1) { transform-origin: 85px 100px; }
+        .cmyk-nav.desktop .nav-item:nth-child(2) { transform-origin: 0px 100px; }
+        .cmyk-nav.desktop .nav-item:nth-child(3) { transform-origin: 85px 0px; }
+        .cmyk-nav.desktop .nav-item:nth-child(4) { transform-origin: 0px 0px; }
+        
+
+        
+        /* Mobile - no animation */
+        .cmyk-nav.mobile .nav-item { 
+            transform: scale(1) !important; 
+            opacity: 1 !important; 
+        }
+        
+        .cmyk-nav.mobile {
+            width: 35px;
+            height: auto;
+            top: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+        }
+        
+        .cmyk-nav.mobile .nav-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0 !important;
+        }
+        
+        .cmyk-nav.mobile .nav-item {
+            width: 35px;
+            height: 35px;
+        }
+        
+        /* NAV ITEMS */
+        .nav-item {
+            display: block;
+            cursor: pointer;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        /* CMYK Icons */
+        .nav-item.folio { background-image: url('assets/nav/folio.png'); }
+        .nav-item.bio { background-image: url('assets/nav/bio.png'); }
+        .nav-item.linkedin { background-image: url('assets/nav/linkedin.png'); }
+        .nav-item.email { background-image: url('assets/nav/email.png'); }
 
     .nav-item.folio    { background-image: url('assets/nav/folio.png'); }
     .nav-item.bio      { background-image: url('assets/nav/bio.png'); }
     .nav-item.linkedin { background-image: url('assets/nav/linkedin.png'); }
     .nav-item.email    { background-image: url('assets/nav/email.png'); }
-    .nav-item { background-size: cover; background-position: center; display: block; }
 
-    @media (max-width: 640px) {
+        /* Mobile - no animation */
+        .cmyk-nav.mobile .nav-item { 
+            transform: scale(1) !important; 
+            opacity: 1 !important; 
+        }
+        
+        .cmyk-nav.mobile {
+            width: 35px;
+            height: auto;
+            top: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+        }
+        
+        .cmyk-nav.mobile .nav-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0 !important;
+        }
+        
+        .cmyk-nav.mobile .nav-item {
+            width: 35px;
+            height: 35px;
+        }
+
+
+
+    @media (min-width: 769px) {
+      .cmyk-nav.desktop { display: block; }
+      .cmyk-nav.mobile { display: none; }
+    }
+
+    @media (max-width: 768px) {
       .cmyk-nav.desktop { display: none; }
-      .mail-block, .greetings { margin-left: 0; }
-      .greetings { margin-top: 14px; min-height: 80px; }
-      .greetings li { font-size: 34px; }
-      .col-1 { width: 100%; }
+      .cmyk-nav.mobile { display: block; }
+    }
+
+    /* tablet: two columns, form still full width under both */
+    @media (max-width: 1100px) {
+      .columns {
+        grid-template-columns: clamp(180px, 30vw, 346px) minmax(0, 1fr);
+      }
+      .columns > .contact-form {
+        grid-column: 1 / -1;
+        margin-top: 0;
+        width: 100%;
+        max-width: none;
+      }
+      .columns > .blurb { margin-top: 80px; padding-top: 40px; }
+    }
+
+    /* phone: everything stacks */
+    @media (max-width: 768px) {
+      /* no envelope GIF on mobile */
+      .mail-block { display: none; }
       .columns {
         grid-template-columns: 1fr;
-        gap: 42px;
-        justify-items: stretch;
-        margin: 22px 39px 60px 24px;
+        row-gap: 42px;
+        margin: 22px 24px 60px 24px;
       }
-      .blurb { max-width: 100%; }
+      .columns > .col-1,
+      .columns > .blurb,
+      .columns > .contact-form {
+        margin-top: 0;
+        padding-top: 0;
+        width: 100%;
+        max-width: 100%;
+      }
+      /* mobile only: blurb runs 2/3 of the column, indented so it
+         lines up under the brow rather than the raw screen edge */
+      .columns > .blurb {
+        /* 2/3 of the column, no extra indent */
+        width: 66.666%;
+        max-width: 66.666%;
+        padding-top: 0;
+        padding-left: 0;
+      }
       .contact-form { width: 100%; }
-      .columns > .contact-form { margin-top: 0; }
       .field input,
       .field textarea { width: 100%; box-sizing: border-box; }
-      .send-btn { width: 33.333%; }
+    }
+
+    @media (max-width: 640px) {
+      .mail-block, .greetings { margin-left: 0; }
+      /* hello sits 50px under the brow (GIF hidden on mobile) */
+      .greetings { margin-top: 35px; min-height: 44px; }
+      /* send button stays right-aligned, as always */
+      .send-btn { width: 196px; margin-left: auto; }
       @keyframes travel {
         0%   { left: 100vw; width: 100vw; }
         40%  { left: 24px;  width: 100vw; }
@@ -415,17 +561,18 @@
   <li lang="pl">Kontakt</li>
   <li lang="ko">연락 주세요</li>
   <li>ติดต่อเรา</li>
-      <li>Contactez-nous</li>
     </ul>
   </div>
 
   <div class="blurb">
-    <p>Design is a set of solutions to every existence<br>of things. There is always an answer.</p>
-    <p>It starts with the logic structure. It is the aesthetic<br>of the fundamental ideas that holds it up.<br>A designer is more than what the title says.</p>
-    <p>If you have a problem, the answer is just<br>a form away — or email directly at<br><a class="mail-direct" href="mailto:1747242eric@gmail.com">1747242eric@gmail.com</a></p>
+    <p>Design is a set of solutions to every existence of things. There is always an answer.</p>
+    <p>It starts with the logic structure. It is the aesthetic of the fundamental ideas that holds it up. A designer is more than what the title says.</p>
+    <p>If you have a problem, the answer is just a form away — or email directly at <a class="mail-direct" href="mailto:1747242eric@gmail.com">1747242eric@gmail.com</a></p>
   </div>
 
-  <form class="contact-form" action="#" method="post">
+  <form class="contact-form" action="https://api.staticforms.dev/submit" method="POST">
+    <input type="hidden" name="apiKey" value="sf_ad78705e29995cb0c9906afb" />
+    <input type="hidden" name="subject" value="Eric Chuan submission" />
     <div class="field">
       <label for="f-name"><span>Name</span><span class="req-note">&nbsp;&nbsp;&nbsp;required</span></label>
       <input type="text" id="f-name" name="name" required>
@@ -455,7 +602,16 @@
   <nav class="nav-grid">
     <a href="index.html" class="nav-item folio" title="Folio"></a>
     <a href="Eric-Chuan-Bio.html" class="nav-item bio" title="Bio/CV"></a>
-    <a href="https://linkedin.com/in/ericchuan" target="_blank" rel="noopener" class="nav-item linkedin" title="LinkedIn"></a>
+    <a href="https://linkedin.com/in/ericchuan" target="_blank" class="nav-item linkedin" title="LinkedIn"></a>
+    <a href="Eric-Chuan-Email.html" class="nav-item email" title="Email"></a>
+  </nav>
+</div>
+
+<div class="cmyk-nav mobile">
+  <nav class="nav-grid">
+    <a href="index.html" class="nav-item folio" title="Folio"></a>
+    <a href="Eric-Chuan-Bio.html" class="nav-item bio" title="Bio/CV"></a>
+    <a href="https://linkedin.com/in/ericchuan" target="_blank" class="nav-item linkedin" title="LinkedIn"></a>
     <a href="Eric-Chuan-Email.html" class="nav-item email" title="Email"></a>
   </nav>
 </div>
@@ -564,5 +720,15 @@
 })();
 </script>
 
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  /* copied from the Bio page: nav is hidden until .visible is added */
+  const navElements = document.querySelectorAll('.cmyk-nav');
+  setTimeout(function () {
+    navElements.forEach(function (nav) { nav.classList.add('visible'); });
+  }, 4000);
+});
+</script>
 </body>
 </html>
