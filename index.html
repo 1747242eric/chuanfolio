@@ -57,6 +57,16 @@
         .company-name.landed { opacity: 1 !important; transform: translateY(0) scale(1) !important; }
         .company-name.hover-active { color: #CFFF04 !important; opacity: 0.55 !important; }
         .company-name.hidden { opacity: 0 !important; transition: opacity 0.4s ease !important; }
+        .latest-pair { display: inline-flex !important; align-items: center !important; gap: 0 !important; transform: scale(0.7) !important; transform-origin: center left !important; }
+        .latest-pair .company-name.latest-nav { font-size: 84px !important; }
+        .latest-pair .company-name.latest-nav { margin-right: 0 !important; }
+        .latest-pair .company-name.latest-nav[data-target="Latest"] { margin-right: 25px !important; }
+        .company-name.latest-nav { background: #666 !important; padding: 0.30em 0.40em 0.30em 0.45em !important; color: #fff !important; display: inline-flex !important; align-items: center !important; line-height: 1 !important; }
+        .company-name.latest-nav .latest-box { display: inline-block; font-size: 0.62em; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1; font-weight: 900 !important; }
+        .company-name.latest-nav[data-target="etcetera"] .latest-box { letter-spacing: 0.40em; }
+        .company-name.latest-nav[data-target="etcetera"] { padding-right: 0.22em !important; }
+        .company-name.latest-nav.hover-active { background: #CFFF04 !important; color: #000 !important; opacity: 0.55 !important; }
+        .company-name.latest-nav.hover-active .latest-box { color: #000 !important; }
         .background-image { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background-size: cover; background-position: center; opacity: 0; 
@@ -181,8 +191,8 @@
         }
         
         .copyright-footer { 
-            position: fixed; bottom: 10px !important; left: 10px !important; 
-            right: 10px !important; width: auto !important; text-align: left !important; 
+            position: fixed; bottom: 10px !important; right: 10px !important; left: auto !important; 
+            width: 250px !important; max-width: calc(100% - 20px) !important; text-align: left !important; 
             z-index: 9998; pointer-events: none; 
         }
         .copyright-footer p { 
@@ -349,6 +359,7 @@
     <div class="background-image" id="background-18"></div>
     <div class="background-image" id="background-19"></div>
     <div class="background-image" id="background-20"></div>
+    <video class="background-image" id="background-video" muted loop playsinline preload="none" style="object-fit: cover;"></video>
    
 
     <div class="company-names-container" id="company-container">
@@ -371,8 +382,7 @@
             <span class="company-name" data-target="altegris" data-bg="background-16">altegris</span>
             <span class="company-name" data-target="HKETO" data-bg="background-17">HKETO</span>
             <span class="company-name" data-target="talent-rover" data-bg="background-18">talent rover</span>
-            <span class="company-name" data-target="Bayer" data-bg="background-19">Bayer</span>
-            <span class="company-name" data-target="etcetera" data-bg="background-20">etcetera</span>
+            <span class="company-name" data-target="Bayer" data-bg="background-19">Bayer</span><span class="latest-pair"><span class="company-name latest-nav" data-target="Latest" data-bg="background-video"><span class="latest-box">Latest</span></span><span class="company-name latest-nav" data-target="etcetera" data-bg="background-20"><span class="latest-box">ETC</span></span></span>
         </div>
     </div>
 
@@ -537,6 +547,7 @@ document.querySelectorAll('.cmyk-nav').forEach(nav => {
             document.getElementById('background-19').style.backgroundImage = "url('assets/names/Eric-Chuan-bayer.jpg')";
             
             document.getElementById('background-20').style.backgroundImage = "url('assets/names/Eric-Chuan-etc.jpg')";
+            document.getElementById('background-video').src = 'assets/companies/jacmel/Eric-Chuan-jacmel03.mp4';
 
             setTimeout(() => {
                 companyNames.forEach(name => {
@@ -544,6 +555,8 @@ document.querySelectorAll('.cmyk-nav').forEach(nav => {
                         const bgId = this.getAttribute('data-bg');
                         backgroundImages.forEach(bg => bg.style.opacity = 0);
                         if (bgId) document.getElementById(bgId).style.opacity = 1;
+                        const bgVid = document.getElementById('background-video');
+                        if (bgId === 'background-video' && bgVid) { bgVid.play(); }
                         companyNames.forEach(otherName => {
                             if (otherName !== this) otherName.classList.add('hidden');
                         });
@@ -551,6 +564,8 @@ document.querySelectorAll('.cmyk-nav').forEach(nav => {
                     });
                     name.addEventListener('mouseleave', function() {
                         backgroundImages.forEach(bg => bg.style.opacity = 0);
+                        const bgVidOff = document.getElementById('background-video');
+                        if (bgVidOff) { bgVidOff.pause(); }
                         companyNames.forEach(otherName => otherName.classList.remove('hidden'));
                         this.classList.remove('hover-active');
                     });
@@ -562,7 +577,7 @@ document.querySelectorAll('.cmyk-nav').forEach(nav => {
                             'Morgan-Stanley': 'morgan', 'TWSC': 'twsc', 
                             'C-S': 'cohen',  'ADP': 'adp', 'TD-Ameritrade': 'tdai',
                             'NYLife': 'nylife', 'SEI': 'sei', 'altegris': 'altegris', 'HKETO': 'hketo',
-                            'talent-rover': 'trover', 'Bayer': 'bayer', 'CNET': 'cnet', 'etcetera': 'etc'
+                            'talent-rover': 'trover', 'Bayer': 'bayer', 'CNET': 'cnet', 'etcetera': 'etc', 'Latest': 'Latest'
                         };
                         const url = `Eric-Chuan-${urlMap[target]}.html`;
                         if (urlMap[target]) window.location.href = url;
