@@ -220,6 +220,10 @@
             .intro-text { font-size: 48px !important; }
             .company-names { font-size: 67px !important; }
             .company-name { font-size: 65px !important; margin-right: 30px !important; }
+            .company-name[data-target="Lehman-Brothers"],
+            .company-name[data-target="Morgan-Stanley"],
+            .company-name[data-target="C-S"],
+            .company-name[data-target="TD-Ameritrade"] { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; }
             .company-names-container, .intro-container { left: 15px !important; }
             .company-names-container { max-height: calc(100vh - 20px) !important; padding-bottom: 80px !important; box-sizing: border-box !important; overflow-x: hidden !important; touch-action: pan-y !important; }
             .latest-pair .company-name.latest-nav { font-size: 65px !important; }
@@ -378,6 +382,7 @@
     }
 }
 </script>
+    <link rel="stylesheet" media="(max-width: 768px)" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;800&display=swap">
 </head>
 <body>
     <div class="background-image" id="background-1"></div>
