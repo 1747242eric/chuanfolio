@@ -57,16 +57,53 @@
         .company-name.landed { opacity: 1 !important; transform: translateY(0) scale(1) !important; }
         .company-name.hover-active { color: #CFFF04 !important; opacity: 0.55 !important; }
         .company-name.hidden { opacity: 0 !important; transition: opacity 0.4s ease !important; }
-        .latest-pair { display: inline-flex !important; align-items: center !important; gap: 0 !important; transform: scale(0.7) !important; transform-origin: center left !important; }
+        .latest-pair { display: inline-flex !important; flex-wrap: nowrap !important; align-items: flex-start !important; gap: 0 !important; width: fit-content !important; max-width: 100% !important; transform: translateY(-8px) scale(0.7) !important; transform-origin: center left !important; }
         .latest-pair .company-name.latest-nav { font-size: 84px !important; }
         .latest-pair .company-name.latest-nav { margin-right: 0 !important; }
         .latest-pair .company-name.latest-nav[data-target="Latest"] { margin-right: 25px !important; }
-        .company-name.latest-nav { background: #666 !important; padding: 0.30em 0.40em 0.30em 0.45em !important; color: #fff !important; display: inline-flex !important; align-items: center !important; line-height: 1 !important; }
+        .company-name.latest-nav { background: #666 !important; padding: 0.30em 0.40em 0.30em 0.45em !important; color: #fff !important; display: inline-flex !important; align-items: center !important; line-height: 1 !important; clip-path: inset(0 5px 0 0) !important; }
         .company-name.latest-nav .latest-box { display: inline-block; font-size: 0.62em; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1; font-weight: 900 !important; }
         .company-name.latest-nav[data-target="etcetera"] .latest-box { letter-spacing: 0.40em; }
         .company-name.latest-nav[data-target="etcetera"] { padding-right: 0.22em !important; }
         .company-name.latest-nav.hover-active { background: #CFFF04 !important; color: #000 !important; opacity: 0.55 !important; }
         .company-name.latest-nav.hover-active .latest-box { color: #000 !important; }
+        /* Non-interactive disclaimer chip that rides with the company names */
+        .company-name.disclaimer-block {
+            opacity: 1 !important;
+            transform: none !important;
+            margin: 0 !important;
+            pointer-events: none !important;
+            background: transparent !important;
+            color: #9a9a9a !important;
+            border: 0 !important;
+            display: block !important;
+            align-self: flex-start !important;
+            flex: 0 0 400px !important;
+            width: 400px !important;
+            max-width: 400px !important;
+            margin-left: 24px !important;
+            align-items: flex-start !important;
+            line-height: 1.2 !important;
+            cursor: default !important;
+            pointer-events: none !important;
+            box-sizing: border-box !important;
+            height: auto !important;
+            min-height: 0 !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            font-size: 84px !important;
+            padding: 0 !important;
+            justify-content: flex-start !important;
+        }
+        .company-name.disclaimer-block .latest-box { display: block; font-size: 12px; letter-spacing: 0.01em; text-transform: none; line-height: 1.25; font-weight: 400 !important; color: #9a9a9a !important; white-space: normal !important; width: 100%; max-width: 100%; text-align: left; }
+        .company-name.disclaimer-block:hover { background: transparent !important; color: #9a9a9a !important; opacity: 1 !important; }
+        .disclaimer-row {
+            display: flex !important;
+            width: 100% !important;
+            margin: 8px 0 0 11px !important;
+            padding: 0 !important;
+            background: transparent !important;
+        }
         .background-image { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background-size: cover; background-position: center; opacity: 0; 
@@ -191,7 +228,7 @@
         }
         
         .copyright-footer { 
-            position: fixed; bottom: 10px !important; right: 10px !important; left: auto !important; 
+            position: fixed !important; bottom: 10px !important; right: 10px !important; left: auto !important; 
             width: 250px !important; max-width: calc(100% - 20px) !important; text-align: left !important; 
             z-index: 9998; pointer-events: none; 
         }
@@ -374,15 +411,15 @@
             <span class="company-name" data-target="Morgan-Stanley" data-bg="background-8">Morgan Stanley</span>
             <span class="company-name" data-target="TWSC" data-bg="background-9">TWSC</span>
             
-            <span class="company-name" data-target="SEI" data-bg="background-11">SEI</span>
             <span class="company-name" data-target="C-S" data-bg="background-12">Cohen & Steers</span>
-            <span class="company-name" data-target="ADP" data-bg="background-13">ADP</span>
+            <span class="company-name" data-target="SEI" data-bg="background-11">SEI</span>
             <span class="company-name" data-target="TD-Ameritrade" data-bg="background-14">TD Ameritrade</span>
+            <span class="company-name" data-target="ADP" data-bg="background-13">ADP</span>
             <span class="company-name" data-target="CNET" data-bg="background-15">CNET</span>
             <span class="company-name" data-target="altegris" data-bg="background-16">altegris</span>
             <span class="company-name" data-target="HKETO" data-bg="background-17">HKETO</span>
             <span class="company-name" data-target="talent-rover" data-bg="background-18">talent rover</span>
-            <span class="company-name" data-target="Bayer" data-bg="background-19">Bayer</span><span class="latest-pair"><span class="company-name latest-nav" data-target="Latest" data-bg="background-video"><span class="latest-box">Latest</span></span><span class="company-name latest-nav" data-target="etcetera" data-bg="background-20"><span class="latest-box">ETC</span></span></span>
+            <span class="company-name" data-target="Bayer" data-bg="background-19">Bayer</span><span class="latest-pair"><span class="company-name latest-nav" data-target="Latest" data-bg="background-video"><span class="latest-box">Latest</span></span><span class="company-name latest-nav" data-target="etcetera" data-bg="background-20"><span class="latest-box">ETC</span></span><span class="company-name latest-nav disclaimer-block" aria-hidden="true"><span class="latest-box">All content on this website, including but not limited to text, graphics, logos, and images, is the property of Eric Chuan Design Ltd. and is protected by copyright and other intellectual property laws. You may not copy, reproduce, republish, modify, or distribute any materials from this website without express written consent. Copyright &copy; 1996–2027 Eric Chuan Design Ltd., and its related entities. All rights reserved.</span></span></span>
         </div>
     </div>
 
@@ -402,10 +439,6 @@
             <a href="https://linkedin.com/in/ericchuan" target="_blank" class="nav-item linkedin" title="LinkedIn"></a>
             <a href="Eric-Chuan-Email.html" class="nav-item email" title="Email"></a>
         </nav>
-    </div>
-
-    <div class="copyright-footer">
-        <p>All content on this website, including but not limited to text, graphics, logos, and images, is the property of Eric Chuan Design Ltd. and is protected by copyright and other intellectual property laws. <br>You may not copy, reproduce, republish, modify, or distribute any materials from this website without express written consent. Copyright © 1996–2026 Eric Chuan Design Ltd., and its related entities. All rights reserved.</p>
     </div>
 
     <script>
