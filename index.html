@@ -57,6 +57,7 @@
         .company-name.landed { opacity: 1 !important; transform: translateY(0) scale(1) !important; }
         .company-name.hover-active { color: #CFFF04 !important; opacity: 0.55 !important; }
         .company-name.hidden { opacity: 0 !important; transition: opacity 0.4s ease !important; }
+        .latest-pair.hovering .disclaimer-block { opacity: 0 !important; transition: opacity 0.4s ease !important; }
         .latest-pair { display: inline-flex !important; flex-wrap: nowrap !important; align-items: flex-start !important; gap: 0 !important; width: fit-content !important; max-width: 100% !important; transform: translateY(-8px) scale(0.7) !important; transform-origin: center left !important; }
         .latest-pair .company-name.latest-nav { font-size: 84px !important; }
         .latest-pair .company-name.latest-nav { margin-right: 0 !important; }
@@ -218,8 +219,11 @@
             .cmyk-nav.mobile { display: block; }
             .intro-text { font-size: 48px !important; }
             .company-names { font-size: 67px !important; }
-            .company-name { font-size: 67px !important; margin-right: 30px !important; }
+            .company-name { font-size: 65px !important; margin-right: 30px !important; }
             .company-names-container, .intro-container { left: 15px !important; }
+            .company-names-container { max-height: calc(100vh - 20px) !important; padding-bottom: 80px !important; box-sizing: border-box !important; overflow-x: hidden !important; touch-action: pan-y !important; }
+            .latest-pair .company-name.latest-nav { font-size: 65px !important; }
+            .latest-pair { transform: translateY(-8px) scale(0.65) !important; }
         }
         
         @media (min-width: 769px) {
@@ -239,7 +243,7 @@
         @media (max-width: 480px) {
             .intro-text { font-size: 38px !important; }
             .company-names { font-size: 51px !important; }
-            .company-name { font-size: 51px !important; margin-right: 25px !important; }
+            .company-name { font-size: 49px !important; margin-right: 25px !important; }
         }
         /* ===== BIO SPIN TRANSITION ===== */
 
@@ -592,6 +596,7 @@ document.querySelectorAll('.cmyk-nav').forEach(nav => {
                         if (bgId === 'background-video' && bgVid) { bgVid.play(); }
                         companyNames.forEach(otherName => {
                             if (otherName !== this) otherName.classList.add('hidden');
+                        var lp = this.closest('.latest-pair'); if (lp) lp.classList.add('hovering'); else document.querySelectorAll('.latest-pair').forEach(p => p.classList.add('hovering'));
                         });
                         this.classList.add('hover-active');
                     });
@@ -600,10 +605,25 @@ document.querySelectorAll('.cmyk-nav').forEach(nav => {
                         const bgVidOff = document.getElementById('background-video');
                         if (bgVidOff) { bgVidOff.pause(); }
                         companyNames.forEach(otherName => otherName.classList.remove('hidden'));
+                        document.querySelectorAll('.latest-pair').forEach(p => p.classList.remove('hovering'));
                         this.classList.remove('hover-active');
                     });
                     name.addEventListener('click', function() {
+                        const isTouch = (window.matchMedia && window.matchMedia('(hover: none)').matches) || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
                         const target = this.getAttribute('data-target');
+                        if (isTouch && !this.dataset.tapped) {
+                            // First tap: show the see-through photo, don't navigate yet
+                            this.dataset.tapped = '1';
+                            document.querySelectorAll('.company-name').forEach(n => n.dataset.tapped = '');
+                            this.dataset.tapped = '1';
+                            const bgId = this.getAttribute('data-bg');
+                            document.querySelectorAll('.background-image').forEach(bg => bg.style.opacity = 0);
+                            if (bgId) { const el = document.getElementById(bgId); if (el) el.style.opacity = 1; }
+                            document.querySelectorAll('.company-name').forEach(n => { if (n !== this) n.classList.add('hidden'); });
+                            this.classList.add('hover-active');
+                            return;
+                        }
+                        this.dataset.tapped = '';
                         const urlMap = {
                             'AmEx': 'amex', 'Lacoste': 'lacoste', 'Shangri-La': 'shangrila',
                             'GMAM': 'gmam', 'Lehman-Brothers': 'lehman', 'ASGN': 'asgn',
