@@ -416,6 +416,8 @@
     .description { font-size: 9px; line-height: 1.6; }
     .portrait-pair { flex-direction: column; }
     .portrait-pair .photo-item { width: 100% !important; }
+    .photo-grid { flex-direction: column !important; }
+    .photo-grid .photo-item { width: 100% !important; flex: none !important; }
 
     /* Disable hover, enable touch on mobile */
     .cmyk-nav:hover .nav-item:not(:hover),
@@ -592,9 +594,9 @@
                 <img src="assets/companies/jacmel/Eric-Chuan-jacmel16.jpg" alt="Jacmel">
             </div>
         </div>
-            <div class="photo-item">
-                <img src="assets/companies/jacmel/Eric-Chuan-jacmel22.jpg" alt="Jacmel">
-            </div>
+        <div class="photo-item">
+            <img src="assets/companies/jacmel/Eric-Chuan-jacmel22.jpg" alt="Jacmel">
+        </div>
         <div class="portrait-pair same-height">
             <div class="photo-item">
                 <img src="assets/companies/jacmel/Eric-Chuan-jacmel23.jpg" alt="Jacmel">
@@ -612,7 +614,6 @@
         </div>
     </div>
 </div>
-    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
