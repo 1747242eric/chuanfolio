@@ -250,6 +250,20 @@
             flex: 6; /* 60% */
         }
 
+        /* 25.png overlay on the 23/24 pair */
+        .portrait-pair.jacmel-pair25 { position: relative; }
+        .portrait-pair.jacmel-pair25 .jacmel-25 {
+            position: absolute;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(calc(-50% + 80px));
+            width: 70%;
+            height: auto;
+            display: block;
+            z-index: 2;
+            pointer-events: none;
+        }
+
         /* Video overlay - applies to desktop and mobile */
         .video-container {
             position: relative;
@@ -416,6 +430,7 @@
     .description { font-size: 9px; line-height: 1.6; }
     .portrait-pair { flex-direction: column; }
     .portrait-pair .photo-item { width: 100% !important; }
+    .portrait-pair.jacmel-pair25 .jacmel-25 { width: 70%; top: 50%; bottom: auto; transform: translate(-50%, -100%); }
     .photo-grid { flex-direction: column !important; }
     .photo-grid .photo-item { width: 100% !important; flex: none !important; }
 
@@ -597,13 +612,26 @@
         <div class="photo-item">
             <img src="assets/companies/jacmel/Eric-Chuan-jacmel22.jpg" alt="Jacmel">
         </div>
-        <div class="portrait-pair same-height">
+        <div class="portrait-pair same-height jacmel-pair25">
             <div class="photo-item">
                 <img src="assets/companies/jacmel/Eric-Chuan-jacmel23.jpg" alt="Jacmel">
             </div>
             <div class="photo-item">
                 <img src="assets/companies/jacmel/Eric-Chuan-jacmel24.jpg" alt="Jacmel">
             </div>
+            <img class="jacmel-25" src="assets/companies/jacmel/Eric-Chuan-jacmel25.png" alt="Jacmel">
+        </div>
+        <div class="photo-item">
+            <img src="assets/companies/jacmel/Eric-Chuan-jacmel37.jpg" alt="Jacmel">
+        </div>
+        <div class="photo-item">
+            <img src="assets/companies/jacmel/Eric-Chuan-jacmel38.jpg" alt="Jacmel">
+        </div>
+        <div class="photo-item">
+            <img src="assets/companies/jacmel/Eric-Chuan-jacmel39.jpg" alt="Jacmel">
+        </div>
+        <div class="photo-item">
+            <img src="assets/companies/jacmel/Eric-Chuan-jacmel44.jpg" alt="Jacmel">
         </div>
         <div class="photo-item crop-left-mobile">
          <video class="full-width-video" autoplay muted loop playsinline>
@@ -611,6 +639,12 @@
         <!-- Fallback for browsers that don't support MP4 -->
         Your browser does not support the video tag.
         </video>
+        </div>
+        <div class="photo-item">
+            <img src="assets/companies/jacmel/Eric-Chuan-jacmel45.jpg" alt="Jacmel">
+        </div>
+        <div class="photo-item">
+            <img src="assets/companies/jacmel/Eric-Chuan-jacmel46.jpg" alt="Jacmel">
         </div>
     </div>
 </div>
